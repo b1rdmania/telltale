@@ -40,7 +40,25 @@ Pick on privacy before accuracy.
 
 **rPPG** — remote photoplethysmography. Heart rate and heart rate variability recovered from colour changes in webcam pixels. Open source: [rPPG-Toolbox](https://github.com/ubicomplab/rPPG-Toolbox), [pyVHR](https://github.com/phuselab/pyVHR).
 
-Noisy, and it fails on a subject who moves. But it's free, and it measures something in the body directly instead of guessing at a feeling from a face. That makes it the least hand-wavy signal in the stack, and the one worth a spike.
+Free, and it measures something in the body directly instead of guessing at a feeling from a face. That makes it the least hand-wavy signal in the stack. It is also the most fragile.
+
+**Compression kills it.** This is settled in the literature, not an open question:
+
+- [McDuff et al. (2017)](https://www.researchgate.net/publication/318039588_The_Impact_of_Video_Compression_on_Remote_Cardiac_Pulse_Measurement_Using_Imaging_Photoplethysmography) found significant degradation from even mild H.264/H.265 compression, and put the floor for a usable signal at roughly **10 Mb/s**.
+- [Spetlík et al. (2018)](https://ar5iv.labs.arxiv.org/html/1907.11921) found chroma subsampling and low resolution do the most damage, hitting the red and blue channels hardest. Every conferencing codec ships 4:2:0.
+- Models trained on lossless video [fail at CRF 22 and above](https://library.imaging.org/ei/articles/36/10/IPAS-248) for both H.264 and H.265.
+
+A Zoom cloud recording is typically around 2 Mb/s at 1080p, 4:2:0, well past CRF 22, and gallery view can shrink the face to a thumbnail. Assume no pulse is recoverable from one until proven otherwise.
+
+What this rules in and out:
+
+- **Meeting-bot capture: probably no rPPG.** Prosody and face only.
+- **Local capture you control (Desktop SDK, in-person, high-bitrate): rPPG plausible.** H.265 at reasonable bitrate [retains the pulse component well](https://www.sciencedirect.com/science/article/pii/S0957417426006160).
+- **HRV is a harder ask than HR.** Average rate over a window tolerates noise; beat-to-beat interval timing does not. Unproven here.
+
+Motion is the other killer. A subject who shifts in their chair breaks it.
+
+**The spike, before anything else is built:** take one existing recording of each type and try to pull a pulse. That result decides whether this is a four-channel product or a three-channel one.
 
 ## 6. Fusion and report
 

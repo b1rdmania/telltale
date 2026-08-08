@@ -35,9 +35,13 @@ flowchart LR
 
 **Face.** Facial action units, brow lowerer and lid tightener, plus blink rate. Blink rate is the crude one everybody forgets, and it works. Runs on-device in a browser. No server, no upload.
 
-**Blood.** This is the one. Your face flushes and drains by about one percent with every heartbeat, far below what anyone can see. A camera can see it. Point a twenty-quid webcam at someone and you can recover their heart rate and heart rate variability from the colour changes in the pixels. A laptop lid becomes a cardiograph across the table.
+**Blood.** This is the one. Your face flushes and drains by about one percent with every heartbeat, far below what anyone can see. A camera can see it. Point a twenty-quid webcam at someone and you can recover their heart rate from the colour changes in the pixels. A laptop lid becomes a cardiograph across the table.
 
-Nobody's using it. It's free and open source.
+With one condition attached, and it shapes the whole build: **this only works if you control the capture.** Compression eats the signal. The published threshold is around 10 Mb/s; a Zoom cloud recording is nearer 2, and the 4:2:0 chroma subsampling every video codec uses damages exactly the colour channels the pulse lives in. So the meeting-bot route probably can't see a heartbeat at all. Recording locally at high bitrate can. See [docs/vendor-shelf.md](docs/vendor-shelf.md) for the papers.
+
+Heart rate variability is harder again. Average rate over thirty seconds is forgiving; beat-to-beat timing is not. Treat HR as plausible and HRV as unproven until someone measures it.
+
+Nobody's using this channel. Possibly because of the paragraph above.
 
 ## The move
 
@@ -47,7 +51,9 @@ The interesting thing is **divergence between them.**
 
 Face composed, voice steady, heart at 130. That's not a person who's calm. That's a person doing work to appear calm, and the work is visible in a channel they have no conscious access to. You can train a face. You can slow a voice. Nobody talks their way out of their own vasculature.
 
-Composure has a cost, and the cost is measurable.
+Composure has a cost, and the cost should be measurable.
+
+Should be. Nobody has shown it on this stack, and the channel carrying most of the weight is the fragile one. That's the bet, stated plainly rather than dressed up.
 
 ## Further out
 
@@ -74,6 +80,17 @@ About £2–5 per hour-long interview, all in. Two of the four channels are free
 Every layer is a commodity. Capture, transcription, prosody, face: all buyable or free. The part nobody sells is the joining up. Four streams onto one axis, a baseline per speaker, and a timeline a human will actually read. That's the whole build.
 
 Demo path is a day. Existing recording, local processing, one HTML file with a scrubber that jumps the audio to each flagged moment. No contracts, no signups, nothing to install for whoever you show it to.
+
+## What's unproven
+
+Stated here rather than buried, because the whole idea leans on it.
+
+- **rPPG through a conference recording.** Probably doesn't work. Compression floor is about 10 Mb/s and Zoom is nowhere near it. Untested on real files.
+- **HRV specifically.** Harder than heart rate. No reason yet to think it survives.
+- **That divergence between channels means anything.** It's a good story and it's physiologically reasonable. Nobody has shown it predicts anything on this stack.
+- **Flatness as a rehearsal signal.** Same. Plausible, unmeasured.
+
+None of it is expensive to test. All of it should be tested before anyone says it out loud to a client.
 
 ## Contents
 
