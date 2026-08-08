@@ -1,5 +1,11 @@
 # TELLTALE
 
+> "The officers were satisfied. My manner had convinced them. I was singularly at ease."
+>
+> — Edgar Allan Poe, *The Tell-Tale Heart* (1843)
+
+His manner convinced them. His heart did not. The narrator passes every channel the officers can observe and is undone by the one he cannot govern — which, allowing for the fact that Poe's heartbeat is imaginary and ours is real, is the entire thesis below.
+
 A recorded interview is one of the most signal-dense objects you can capture, and we keep about one percent of it.
 
 We keep the words. Everything else evaporates — the 200 milliseconds before the number, the pitch step on the second mention of the co-founder, the blink rate tripling for eleven seconds and settling. That was all in the file. We transcribed over it.
