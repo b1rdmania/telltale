@@ -6,6 +6,14 @@
 
 His manner convinced them. His heart did not. The narrator passes every channel the officers can watch, and loses on the one he can't govern. Poe's heartbeat is imaginary. Ours is real. Otherwise the thesis is the same.
 
+---
+
+**Read this as an argument, not a plan.** Nothing here is built. A fair amount of it probably doesn't work: the most interesting channel is the most fragile one, and the two ideas the whole thing rests on are plausible and unmeasured. Those are marked where they come up and collected under [What's unproven](#whats-unproven).
+
+What follows is the case for how it *might* work, written at full strength so it's worth arguing with. Knock the legs out of it where you can.
+
+---
+
 A recorded interview holds more than almost anything else you can capture, and we keep about one percent of it.
 
 We keep the words. Everything else evaporates: the 200 milliseconds before the number, the pitch step on the second mention of the co-founder, the blink rate tripling for eleven seconds and settling. That was all in the file. We transcribed over it.
@@ -97,4 +105,4 @@ None of it is expensive to test. All of it should be tested before anyone says i
 - [docs/vendor-shelf.md](docs/vendor-shelf.md) — what's buyable, what it costs, which licence will bite you
 - [docs/constraints.md](docs/constraints.md) — the version of this that survives contact with anyone who checks
 
-Conceptual. Nothing built yet.
+Open notes, actively wrong in places, updated as things get tested.
