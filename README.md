@@ -1,43 +1,77 @@
 # TELLTALE
 
-Notes on building an opt-in stress-signal timeline for recorded research interviews: what's buyable off the shelf, what it costs, and the two constraints that decide whether the thing is defensible or junk.
+A recorded interview is one of the most signal-dense objects you can capture, and we keep about one percent of it.
 
-Conceptual. Nothing is built yet.
+We keep the words. Everything else evaporates — the 200 milliseconds before the number, the pitch step on the second mention of the co-founder, the blink rate tripling for eleven seconds and settling. That was all in the file. We transcribed over it.
 
-## The idea
+This is notes on getting it back.
 
-An interview is recorded with the subject's explicit consent. Afterwards, the audio and video are analysed for acoustic and facial signals associated with stress, and the output is a timeline pinned to the transcript — moments where the speaker deviated from *their own* baseline, with a scrubber that jumps you to each one.
+## Four channels
 
-It does not tell you anyone is lying. See [Constraints](docs/constraints.md) for why that matters more than it sounds.
+The transcript is the lossiest compression of a conversation available. Underneath it are at least four streams, all of them already sitting in a file you've probably already got.
 
-## The stack
+```mermaid
+flowchart LR
+    A[Recording] --> B[Words<br/>what was said]
+    A --> C[Prosody<br/>F0, jitter, shimmer, HNR]
+    A --> D[Face<br/>action units, blink rate]
+    A --> E[Blood<br/>rPPG heart rate + HRV]
+    B --> F[One timestamp axis]
+    C --> F
+    D --> F
+    E --> F
+    F --> G[Where did this person<br/>stop sounding like themselves?]
+```
 
-| Layer | Off the shelf | Cost |
-|---|---|---|
-| Capture | Recall.ai meeting bot (per-participant audio streams) | $0.50/hr + $0.15/hr transcript |
-| Prosody, paid | audEERING devAIce · Imentiv AI | sales call |
-| Prosody, free | openSMILE / eGeMAPS | £0 |
-| Face | MorphCast (on-device) · MediaPipe · py-feat | £0–enterprise |
-| Cardiac | rPPG from webcam pixels (rPPG-Toolbox, pyVHR) | £0 |
-| Fusion & report | build it | — |
+**Words.** Solved, cheap, boring.
 
-≈ **£2–5 per 60-minute interview.** Cost is not the constraint.
+**Prosody.** Fundamental frequency, jitter, shimmer, harmonics-to-noise ratio. These move under cognitive load whether or not you want them to. Free to extract.
 
-Detail, licences and the traps: [docs/vendor-shelf.md](docs/vendor-shelf.md).
+**Face.** Facial action units — brow lowerer, lid tightener — plus blink rate, which is the crude one everybody forgets and which works. Runs on-device in a browser, no server, no upload.
 
-## Note on Hume
+**Blood.** This is the one. Your face flushes and drains roughly one percent with every heartbeat, far below what anyone can see. A camera can see it. You can recover heart rate and heart rate variability from pixel colour changes, contactlessly, from a webcam that cost twenty quid. A laptop lid becomes a cardiograph across the table.
 
-Hume AI's Expression Measurement API was the obvious answer to all of this — one call, video in, prosody and facial expression out. It was **sunset on 14 June 2026**. Any guide recommending it for batch analysis predates that. This shelf churns fast enough that the survey here is worth re-checking before anyone spends money against it.
+Nobody in this space is using that last one, and it's free and open source.
 
-## Where the product actually is
+## The move
 
-Every layer above is a commodity. The part nobody sells is the fusion: putting four asynchronous signal streams on one timestamp axis, establishing a per-speaker baseline, and writing an annotated timeline a human will actually read. That's the build.
+The obvious product is a lie detector. The obvious product is bad — it doesn't work, and it's the least interesting thing you can do with four channels.
 
-## Demo path
+The interesting thing is **divergence between them.**
 
-Skip live capture entirely. Existing recording → openSMILE + MediaPipe locally → deviation timeline → LLM annotation → one HTML file with an audio scrubber. No contracts, no signups, about a day. Pay a prosody vendor only once the report reads as useful, then swap that one layer.
+Face composed, voice steady, heart at 130. That's not a person who's calm. That's a person doing work to appear calm, and the work is visible in a channel they have no conscious access to. You can train a face. You can slow a voice. Nobody talks their way out of their own vasculature.
+
+Composure has a cost, and the cost is measurable.
+
+## Further out
+
+Once four aligned channels exist, most of the good ideas are lateral rather than deeper.
+
+**Flatness is a tell.** Rehearsed answers have *lower* variance than spontaneous ones. The cold spots on the timeline are as interesting as the spikes — someone who has said this exact paragraph forty times reads as unnaturally smooth.
+
+**Latency is nearly free.** The pause before an answer is the cheapest signal in the stack and almost nobody instruments it. Milliseconds, no models required.
+
+**Run it on the interviewer.** The tell is often in the question — where *you* got excited, sped up, led the witness. You'd learn more about your own diligence than theirs.
+
+**Run it on the archive.** Every recording ever made is retroactively a dataset. Earnings calls. Your own last two years of calls. Anything with a camera pointed at a face.
+
+**Baselines across sessions.** The same expert across five calls. Not "were they stressed" but "which topic, every single time, moves them."
+
+**The second listener.** Human attention decays badly over sixty minutes. The machine's doesn't. Even if every individual signal is weak, an attention router that never gets bored and says *go back to 31:07* is worth having.
+
+## What it costs
+
+About £2–5 per hour-long interview, all in. Two of the four channels are free and run locally. Cost is not what's stopping anyone.
+
+## Where the product is
+
+Every layer is a commodity — capture, transcription, prosody, face, all buyable or free. The part nobody sells is the fusion: four asynchronous streams onto one axis, a per-speaker baseline, and a timeline a human will actually read. That's the whole build.
+
+Demo path is a day. Existing recording, local processing, one HTML file with a scrubber that jumps the audio to each flagged moment. No contracts, no signups, nothing to install for whoever you show it to.
 
 ## Contents
 
-- [docs/vendor-shelf.md](docs/vendor-shelf.md) — layer-by-layer survey, links, licence traps
-- [docs/constraints.md](docs/constraints.md) — the science problem and the legal problem
+- [docs/vendor-shelf.md](docs/vendor-shelf.md) — what's buyable, what it costs, which licence will bite you
+- [docs/constraints.md](docs/constraints.md) — the version of this that survives contact with anyone who checks
+
+Conceptual. Nothing built yet.
